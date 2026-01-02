@@ -1,5 +1,6 @@
 package com.josenromero.myfirstlist.presentation.home
 
+import android.content.res.Configuration
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +19,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -31,9 +33,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.domain.Task
+import com.josenromero.myfirstlist.presentation.home.providers.HomeScreenPreviewProvider
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -178,3 +183,35 @@ data class HomeDataState(
     val completedTask: List<Task>,
     val pendingTask: List<Task>
 )
+
+@Preview
+@Composable
+fun HomeScreenPreviewLight(
+    @PreviewParameter(provider = HomeScreenPreviewProvider::class) state: HomeDataState
+) {
+    MaterialTheme {
+        HomeScreen(
+            state = HomeDataState(
+                date = state.date,
+                summary = state.summary,
+                completedTask = state.completedTask,
+                pendingTask = state.pendingTask
+            )
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun HomeScreenPreviewDark(
+    @PreviewParameter(provider = HomeScreenPreviewProvider::class) state: HomeDataState
+) {
+    MaterialTheme {
+        HomeScreen(
+            state = state
+        )
+    }
+}
