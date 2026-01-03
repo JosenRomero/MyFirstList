@@ -29,8 +29,7 @@ fun SummaryInfo(
         Text(
             text = taskSummary,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }

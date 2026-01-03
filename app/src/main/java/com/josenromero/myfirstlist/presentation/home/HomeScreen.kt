@@ -30,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.domain.Task
 import com.josenromero.myfirstlist.presentation.home.providers.HomeScreenPreviewProvider
+import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -56,7 +56,7 @@ fun HomeScreen(
                 title = {
                     Text(
                         text = stringResource(id = R.string.app_name),
-                        color = Color.Black,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -71,7 +71,7 @@ fun HomeScreen(
                         Icon(
                             imageVector = Icons.Default.MoreVert,
                             contentDescription = "Add Task icon",
-                            tint = Color.Black
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
                         DropdownMenu(
                             expanded = isMenuExpanded,
@@ -83,7 +83,8 @@ fun HomeScreen(
                                 },
                                 text = {
                                     Text(
-                                        text = stringResource(id = R.string.delete_all)
+                                        text = stringResource(id = R.string.delete_all),
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 }
                             )
@@ -98,8 +99,7 @@ fun HomeScreen(
                 content = {
                     Icon(
                         imageVector = Icons.Default.Add,
-                        contentDescription = "Add Task icon",
-                        tint = Color.Black
+                        contentDescription = "Add Task icon"
                     )
                 }
             )
@@ -123,7 +123,7 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillParentMaxWidth()
                         .background(
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.surface
                         ),
                     title = stringResource(R.string.completed_tasks)
                 )
@@ -150,7 +150,7 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillParentMaxWidth()
                         .background(
-                            color = Color.White
+                            color = MaterialTheme.colorScheme.surface
                         ),
                     title = stringResource(R.string.pending_tasks)
                 )
@@ -189,7 +189,7 @@ data class HomeDataState(
 fun HomeScreenPreviewLight(
     @PreviewParameter(provider = HomeScreenPreviewProvider::class) state: HomeDataState
 ) {
-    MaterialTheme {
+    MyFirstListTheme {
         HomeScreen(
             state = HomeDataState(
                 date = state.date,
@@ -209,7 +209,7 @@ fun HomeScreenPreviewLight(
 fun HomeScreenPreviewDark(
     @PreviewParameter(provider = HomeScreenPreviewProvider::class) state: HomeDataState
 ) {
-    MaterialTheme {
+    MyFirstListTheme {
         HomeScreen(
             state = state
         )

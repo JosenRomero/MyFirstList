@@ -16,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,7 +64,7 @@ fun TaskItem(
                 style = MaterialTheme.typography.titleSmall.copy(
                     textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None
                 ),
-                color = Color.Black
+                color = MaterialTheme.colorScheme.onPrimaryContainer
             )
             if (!task.isCompleted) {
                 task.description?.let {
@@ -74,14 +73,14 @@ fun TaskItem(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 task.category?.let {
                     Text(
                         text = it.toString(),
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.Black
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -90,7 +89,7 @@ fun TaskItem(
             Icon(
                 imageVector = Icons.Default.Delete,
                 contentDescription = "Delete icon",
-                tint = Color.Red,
+                tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier
                     .padding(8.dp)
                     .clickable {
