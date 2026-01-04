@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.home
+package com.josenromero.myfirstlist.presentation.home.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween

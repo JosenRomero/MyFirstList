@@ -37,6 +37,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.domain.Task
+import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
+import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
+import com.josenromero.myfirstlist.presentation.home.components.TaskItem
 import com.josenromero.myfirstlist.presentation.home.providers.HomeScreenPreviewProvider
 import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
@@ -114,7 +117,9 @@ fun HomeScreen(
 
             item {
                 SummaryInfo(
-                    taskSummary = state.summary
+                    taskSummary = state.summary,
+                    completedTask = 5,
+                    totalTask = 10
                 )
             }
 
@@ -146,14 +151,14 @@ fun HomeScreen(
             }
 
              stickyHeader {
-                SectionTitle(
-                    modifier = Modifier
-                        .fillParentMaxWidth()
-                        .background(
-                            color = MaterialTheme.colorScheme.surface
-                        ),
-                    title = stringResource(R.string.pending_tasks)
-                )
+                 SectionTitle(
+                     modifier = Modifier
+                         .fillParentMaxWidth()
+                         .background(
+                             color = MaterialTheme.colorScheme.surface
+                         ),
+                     title = stringResource(R.string.pending_tasks)
+                 )
             }
 
             items(
