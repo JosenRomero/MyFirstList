@@ -36,7 +36,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
-import com.josenromero.myfirstlist.domain.Task
 import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
 import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
 import com.josenromero.myfirstlist.presentation.home.components.TaskItem
@@ -181,13 +180,6 @@ fun HomeScreen(
 
     }
 }
-
-data class HomeDataState(
-    val date: String,
-    val summary: String,
-    val completedTask: List<Task>,
-    val pendingTask: List<Task>
-)
 
 @Preview
 @Composable
