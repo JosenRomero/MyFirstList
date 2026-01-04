@@ -2,6 +2,8 @@ package com.josenromero.myfirstlist.data
 
 import com.josenromero.myfirstlist.domain.Task
 import com.josenromero.myfirstlist.domain.TaskLocalDataSource
+import com.josenromero.myfirstlist.presentation.home.providers.completedTask
+import com.josenromero.myfirstlist.presentation.home.providers.pendingTask
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -9,6 +11,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 object FakeTaskLocalDataSource: TaskLocalDataSource {
 
     private val _taskFlow = MutableStateFlow<List<Task>>(emptyList())
+
+    init {
+        _taskFlow.value = completedTask + pendingTask
+    }
 
     override val taskFlow: Flow<List<Task>>
         get() = _taskFlow
