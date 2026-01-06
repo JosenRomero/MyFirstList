@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class HomeScreenViewModel: ViewModel() {
 
@@ -24,6 +26,12 @@ class HomeScreenViewModel: ViewModel() {
     val event = eventChannel.receiveAsFlow()
 
     init {
+
+        state = state.copy(
+            date = LocalDate.now().let {
+                DateTimeFormatter.ofPattern("EEEE, MMMM dd yyyy").format(it)
+            }
+        )
         taskLocalDataSource.taskFlow
             .onEach {
 

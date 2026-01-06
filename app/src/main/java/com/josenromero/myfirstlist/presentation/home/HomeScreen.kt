@@ -175,7 +175,8 @@ fun HomeScreen(
 
             item {
                 SummaryInfo(
-                    taskSummary = "${state.pendingTask.size} incomplete, ${state.completedTask.size} completed",
+                    date = state.date,
+                    taskSummary = stringResource(R.string.summary_info, state.pendingTask.size), // You have %s pending tasks
                     completedTask = state.completedTask.size,
                     totalTask = state.completedTask.size + state.pendingTask.size
                 )

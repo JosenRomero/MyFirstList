@@ -56,6 +56,7 @@ fun SummaryInfo(
         Column(
             modifier = modifier
                 .padding(16.dp)
+                .weight(1.5f)
         ) {
             Text(
                 text = date,
@@ -74,6 +75,7 @@ fun SummaryInfo(
             modifier = Modifier
                 .padding(16.dp)
                 .aspectRatio(1f)
+                .weight(1f)
         ) {
 
             val colorBase = MaterialTheme.colorScheme.inversePrimary
