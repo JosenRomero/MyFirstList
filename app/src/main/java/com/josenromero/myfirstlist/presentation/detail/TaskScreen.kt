@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Button
@@ -137,19 +138,18 @@ fun TaskScreen(
                 }
             }
             BasicTextField(
-                value = state.taskName,
-                onValueChange = {},
+                state = state.taskName,
                 textStyle = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 ),
-                maxLines = 1,
-                decorationBox = { innerBox ->
+                lineLimits = TextFieldLineLimits.SingleLine,
+                decorator = { innerBox ->
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
-                        if (state.taskName.isEmpty()) {
+                        if (state.taskName.text.toString().isEmpty()) {
                             Text(
                                 text = stringResource(R.string.task_name),
                                 modifier = Modifier
@@ -168,8 +168,7 @@ fun TaskScreen(
                 },
             )
             BasicTextField(
-                value = state.taskDescription ?: "",
-                onValueChange = {},
+                state = state.taskDescription,
                 modifier = Modifier
                     .fillMaxWidth()
                     .onFocusChanged {
@@ -178,13 +177,12 @@ fun TaskScreen(
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onSurface
                 ),
-                maxLines = 15,
-                decorationBox = { innerBox ->
+                decorator = { innerBox ->
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                     ) {
-                        if (state.taskDescription.isNullOrEmpty() && !isDescriptionFocused) {
+                        if (state.taskDescription.text.toString().isEmpty() && !isDescriptionFocused) {
                             Text(
                                 text = stringResource(R.string.task_description),
                                 modifier = Modifier
