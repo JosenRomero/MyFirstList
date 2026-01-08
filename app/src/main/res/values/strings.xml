@@ -13,4 +13,5 @@
     <string name="task_description">Task description...</string>
     <string name="save">Save</string>
     <string name="task_done">Done</string>
+    <string name="task_saved">Task saved</string>
 </resources>
