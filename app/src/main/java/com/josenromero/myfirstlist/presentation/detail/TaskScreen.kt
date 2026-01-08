@@ -50,7 +50,9 @@ import com.josenromero.myfirstlist.presentation.detail.providers.TaskScreenState
 import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable
-fun TaskScreenRoot() {
+fun TaskScreenRoot(
+    navigateToBack: () -> Unit
+) {
     val viewModel = viewModel<TaskScreenViewModel>()
     val state = viewModel.state
     val event = viewModel.event
@@ -68,6 +70,8 @@ fun TaskScreenRoot() {
                         Toast.LENGTH_SHORT
                     ).show()
 
+                    navigateToBack()
+
                 }
             }
         }
@@ -75,7 +79,12 @@ fun TaskScreenRoot() {
 
     TaskScreen(
         state = state,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when (action) {
+                TaskScreenAction.Back -> navigateToBack()
+                else -> viewModel.onAction(action)
+            }
+        }
     )
 }
 

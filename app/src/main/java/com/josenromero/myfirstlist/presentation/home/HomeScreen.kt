@@ -40,6 +40,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.josenromero.myfirstlist.R
+import com.josenromero.myfirstlist.navigation.TaskScreenDestination
 import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
 import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
 import com.josenromero.myfirstlist.presentation.home.components.TaskItem
@@ -47,7 +48,9 @@ import com.josenromero.myfirstlist.presentation.home.providers.HomeScreenPreview
 import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable
-fun HomeScreenRoot() {
+fun HomeScreenRoot(
+    navigateToAScreen: (route: Any) -> Unit
+) {
     val viewModel = viewModel<HomeScreenViewModel>()
     val state = viewModel.state
     val event = viewModel.event
@@ -94,7 +97,14 @@ fun HomeScreenRoot() {
 
     HomeScreen(
         state = state,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when (action) {
+                HomeScreenAction.OnAddTask -> {
+                    navigateToAScreen(TaskScreenDestination)
+                }
+                else -> viewModel.onAction(action)
+            }
+        }
     )
 
 }
@@ -156,7 +166,9 @@ fun HomeScreen(
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = {},
+                onClick = {
+                    onAction(HomeScreenAction.OnAddTask)
+                },
                 content = {
                     Icon(
                         imageVector = Icons.Default.Add,
