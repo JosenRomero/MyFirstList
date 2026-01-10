@@ -40,7 +40,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.josenromero.myfirstlist.R
-import com.josenromero.myfirstlist.navigation.TaskScreenDestination
 import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
 import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
 import com.josenromero.myfirstlist.presentation.home.components.TaskItem
@@ -49,7 +48,7 @@ import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable
 fun HomeScreenRoot(
-    navigateToAScreen: (route: Any) -> Unit
+    navigateToTaskScreen: (taskId: String?) -> Unit // create task if taskId is null;  update task if taskId is not null
 ) {
     val viewModel = viewModel<HomeScreenViewModel>()
     val state = viewModel.state
@@ -99,8 +98,11 @@ fun HomeScreenRoot(
         state = state,
         onAction = { action ->
             when (action) {
+                is HomeScreenAction.OnClickTask -> {
+                    navigateToTaskScreen(action.taskId)
+                }
                 HomeScreenAction.OnAddTask -> {
-                    navigateToAScreen(TaskScreenDestination)
+                    navigateToTaskScreen(null)
                 }
                 else -> viewModel.onAction(action)
             }
@@ -214,7 +216,9 @@ fun HomeScreen(
                         .clip(
                             shape = RoundedCornerShape(8.dp)
                         ),
-                    onClickItem = {},
+                    onClickItem = {
+                        onAction(HomeScreenAction.OnClickTask(task.id))
+                    },
                     onDeleteItem = {
                         onAction(HomeScreenAction.OnDeleteTask(task))
                     },
@@ -245,7 +249,9 @@ fun HomeScreen(
                         .clip(
                             shape = RoundedCornerShape(8.dp)
                         ),
-                    onClickItem = {},
+                    onClickItem = {
+                        onAction(HomeScreenAction.OnClickTask(task.id))
+                    },
                     onDeleteItem = {
                         onAction(HomeScreenAction.OnDeleteTask(task))
                     },

@@ -25,8 +25,8 @@ fun NavigationRoot() {
         ) {
             composable<HomeScreenDestination> {
                 HomeScreenRoot(
-                    navigateToAScreen = { route ->
-                        navController.navigate(route)
+                    navigateToTaskScreen = { taskId ->
+                        navController.navigate(TaskScreenDestination(taskId))
                     }
                 )
             }
@@ -46,4 +46,6 @@ fun NavigationRoot() {
 object HomeScreenDestination
 
 @Serializable
-object TaskScreenDestination
+data class TaskScreenDestination (
+    val taskId: String? = null
+)
