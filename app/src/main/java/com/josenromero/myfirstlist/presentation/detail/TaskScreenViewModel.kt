@@ -6,10 +6,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.toRoute
-import com.josenromero.myfirstlist.data.FakeTaskLocalDataSource
+import com.josenromero.myfirstlist.TodoApplication
 import com.josenromero.myfirstlist.domain.Task
+import com.josenromero.myfirstlist.domain.TaskLocalDataSource
 import com.josenromero.myfirstlist.navigation.TaskScreenDestination
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -17,10 +23,9 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 class TaskScreenViewModel(
-    savedStateHandle: SavedStateHandle
+    savedStateHandle: SavedStateHandle,
+    private val taskLocalDataSource: TaskLocalDataSource
 ): ViewModel() {
-
-    private val fakeTaskLocalDataSource = FakeTaskLocalDataSource
 
     var state by mutableStateOf(TaskScreenState())
         private set
@@ -38,7 +43,7 @@ class TaskScreenViewModel(
         taskData.taskId?.let {
             viewModelScope.launch {
 
-                fakeTaskLocalDataSource.getTaskById(taskData.taskId)?.let { task ->
+                taskLocalDataSource.getTaskById(taskData.taskId)?.let { task ->
 
                     editedTask = task
 
@@ -75,7 +80,7 @@ class TaskScreenViewModel(
                     editedTask?.let {
 
                         // update task
-                        fakeTaskLocalDataSource.updateTask(
+                        taskLocalDataSource.updateTask(
                             task = it.copy(
                                 id = it.id,
                                 title = state.taskName.text.toString(),
@@ -96,7 +101,7 @@ class TaskScreenViewModel(
                             category = state.category
                         )
 
-                        fakeTaskLocalDataSource.addTask(task)
+                        taskLocalDataSource.addTask(task)
 
                     }
 
@@ -107,6 +112,23 @@ class TaskScreenViewModel(
                 else -> Unit
             }
         }
+    }
+
+    companion object {
+
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+
+            initializer {
+                val savedStateHandle = createSavedStateHandle()
+                val dataSource = (this[APPLICATION_KEY] as TodoApplication).dataSource
+
+                TaskScreenViewModel(
+                    savedStateHandle = savedStateHandle,
+                    taskLocalDataSource = dataSource
+                )
+            }
+        }
+
     }
 
 }

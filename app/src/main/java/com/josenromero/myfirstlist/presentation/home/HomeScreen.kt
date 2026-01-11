@@ -38,7 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
 import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
@@ -48,9 +47,10 @@ import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable
 fun HomeScreenRoot(
-    navigateToTaskScreen: (taskId: String?) -> Unit // create task if taskId is null;  update task if taskId is not null
+    navigateToTaskScreen: (taskId: String?) -> Unit, // create task if taskId is null;  update task if taskId is not null
+    viewModel: HomeScreenViewModel
 ) {
-    val viewModel = viewModel<HomeScreenViewModel>()
+
     val state = viewModel.state
     val event = viewModel.event
 

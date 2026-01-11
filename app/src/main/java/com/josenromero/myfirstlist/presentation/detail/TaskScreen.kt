@@ -43,7 +43,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.domain.Category
 import com.josenromero.myfirstlist.presentation.detail.providers.TaskScreenStatePreviewProvider
@@ -51,9 +50,10 @@ import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable
 fun TaskScreenRoot(
-    navigateToBack: () -> Unit
+    navigateToBack: () -> Unit,
+    viewModel: TaskScreenViewModel
 ) {
-    val viewModel = viewModel<TaskScreenViewModel>()
+
     val state = viewModel.state
     val event = viewModel.event
 
