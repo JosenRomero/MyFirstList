@@ -5,14 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.josenromero.myfirstlist.TodoApplication
 import com.josenromero.myfirstlist.domain.TaskLocalDataSource
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -20,9 +15,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 
-class HomeScreenViewModel(
-    savedStateHandle: SavedStateHandle,
+@HiltViewModel
+class HomeScreenViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle, // SavedStateHandle does not require dependency injection to be used in a viewModel
     private val taskLocalDataSource: TaskLocalDataSource
 ): ViewModel() {
 
@@ -99,20 +96,4 @@ class HomeScreenViewModel(
         }
     }
 
-    companion object {
-
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-
-            initializer {
-                val savedStateHandle = createSavedStateHandle()
-                val dataSource = (this[APPLICATION_KEY] as TodoApplication).dataSource
-
-                HomeScreenViewModel(
-                    savedStateHandle = savedStateHandle,
-                    taskLocalDataSource = dataSource
-                )
-            }
-        }
-
-    }
 }

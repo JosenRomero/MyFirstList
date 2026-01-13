@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -28,9 +28,7 @@ fun NavigationRoot() {
         ) {
             composable<HomeScreenDestination> {
 
-                val viewModel = viewModel<HomeScreenViewModel>(
-                    factory = HomeScreenViewModel.Factory
-                )
+                val viewModel: HomeScreenViewModel = hiltViewModel()
 
                 HomeScreenRoot(
                     navigateToTaskScreen = { taskId ->
@@ -41,9 +39,7 @@ fun NavigationRoot() {
             }
             composable<TaskScreenDestination> {
 
-                val viewModel = viewModel<TaskScreenViewModel>(
-                    factory = TaskScreenViewModel.Factory
-                )
+                val viewModel: TaskScreenViewModel = hiltViewModel()
 
                 TaskScreenRoot(
                     navigateToBack = {
