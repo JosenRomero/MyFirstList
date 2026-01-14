@@ -10,7 +10,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.josenromero.myfirstlist.domain.Task
 import com.josenromero.myfirstlist.domain.TaskLocalDataSource
-import com.josenromero.myfirstlist.navigation.TaskScreenDestination
+import com.josenromero.myfirstlist.presentation.navigation.TaskScreenDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow

@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.navigation
+package com.josenromero.myfirstlist.presentation.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
