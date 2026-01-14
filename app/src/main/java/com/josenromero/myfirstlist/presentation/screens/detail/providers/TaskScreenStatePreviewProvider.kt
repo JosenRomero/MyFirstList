@@ -1,9 +1,9 @@
-package com.josenromero.myfirstlist.presentation.detail.providers
+package com.josenromero.myfirstlist.presentation.screens.detail.providers
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.josenromero.myfirstlist.domain.Category
-import com.josenromero.myfirstlist.presentation.detail.TaskScreenState
+import com.josenromero.myfirstlist.presentation.screens.detail.TaskScreenState
 
 class TaskScreenStatePreviewProvider: PreviewParameterProvider<TaskScreenState> {
     override val values: Sequence<TaskScreenState>

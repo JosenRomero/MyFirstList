@@ -2,8 +2,8 @@ package com.josenromero.myfirstlist.data
 
 import com.josenromero.myfirstlist.domain.Task
 import com.josenromero.myfirstlist.domain.TaskLocalDataSource
-import com.josenromero.myfirstlist.presentation.home.providers.completedTask
-import com.josenromero.myfirstlist.presentation.home.providers.pendingTask
+import com.josenromero.myfirstlist.presentation.screens.home.providers.completedTask
+import com.josenromero.myfirstlist.presentation.screens.home.providers.pendingTask
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

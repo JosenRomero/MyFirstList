@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.detail
+package com.josenromero.myfirstlist.presentation.screens.detail
 
 import androidx.compose.foundation.text.input.TextFieldState
 import com.josenromero.myfirstlist.domain.Category

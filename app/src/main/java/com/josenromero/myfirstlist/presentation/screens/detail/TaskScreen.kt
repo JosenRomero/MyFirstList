@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.detail
+package com.josenromero.myfirstlist.presentation.screens.detail
 
 import android.content.res.Configuration
 import android.widget.Toast
@@ -47,7 +47,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
 import com.josenromero.myfirstlist.domain.Category
-import com.josenromero.myfirstlist.presentation.detail.providers.TaskScreenStatePreviewProvider
+import com.josenromero.myfirstlist.presentation.screens.detail.providers.TaskScreenStatePreviewProvider
 import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable

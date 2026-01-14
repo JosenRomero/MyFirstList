@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.home.components
+package com.josenromero.myfirstlist.presentation.screens.home.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

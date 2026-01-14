@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.home
+package com.josenromero.myfirstlist.presentation.screens.home
 
 import android.content.res.Configuration
 import android.widget.Toast
@@ -40,10 +40,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.josenromero.myfirstlist.R
-import com.josenromero.myfirstlist.presentation.home.components.SectionTitle
-import com.josenromero.myfirstlist.presentation.home.components.SummaryInfo
-import com.josenromero.myfirstlist.presentation.home.components.TaskItem
-import com.josenromero.myfirstlist.presentation.home.providers.HomeScreenPreviewProvider
+import com.josenromero.myfirstlist.presentation.screens.home.components.SectionTitle
+import com.josenromero.myfirstlist.presentation.screens.home.components.SummaryInfo
+import com.josenromero.myfirstlist.presentation.screens.home.components.TaskItem
+import com.josenromero.myfirstlist.presentation.screens.home.providers.HomeScreenPreviewProvider
 import com.josenromero.myfirstlist.ui.theme.MyFirstListTheme
 
 @Composable

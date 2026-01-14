@@ -1,4 +1,4 @@
-package com.josenromero.myfirstlist.presentation.home
+package com.josenromero.myfirstlist.presentation.screens.home
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

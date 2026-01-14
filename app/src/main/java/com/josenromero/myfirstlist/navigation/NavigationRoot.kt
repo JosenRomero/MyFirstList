@@ -8,10 +8,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.josenromero.myfirstlist.presentation.detail.TaskScreenRoot
-import com.josenromero.myfirstlist.presentation.detail.TaskScreenViewModel
-import com.josenromero.myfirstlist.presentation.home.HomeScreenRoot
-import com.josenromero.myfirstlist.presentation.home.HomeScreenViewModel
+import com.josenromero.myfirstlist.presentation.screens.detail.TaskScreenRoot
+import com.josenromero.myfirstlist.presentation.screens.detail.TaskScreenViewModel
+import com.josenromero.myfirstlist.presentation.screens.home.HomeScreenRoot
+import com.josenromero.myfirstlist.presentation.screens.home.HomeScreenViewModel
 import kotlinx.serialization.Serializable
 
 @Composable
